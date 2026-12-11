@@ -40,6 +40,9 @@ dependencies {
     implementation group: 'io.ballerina.stdlib', name: 'time-native', version: "${stdlibTimeVersion}"
     implementation group: 'io.ballerina.lib', name: 'aws-native', version: "${stdlibAwsVersion}"
     implementation group: 'software.amazon.awssdk', name: 'marketplacemetering', version: "${awsJavaSdkVersion}"
+
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.3'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.11.3'
 }
 
 tasks.withType(JavaCompile) {
@@ -47,6 +50,7 @@ tasks.withType(JavaCompile) {
 }
 
 test {
+    useJUnitPlatform()
     testLogging {
         showStackTraces = true
         showStandardStreams = true
@@ -57,6 +61,7 @@ test {
         enabled = true
         destinationFile = layout.buildDirectory.file("coverage-reports/jacoco.exec").get().asFile
         includeNoLocationClasses = true
+        excludes = ['jdk.internal.*']
     }
 }
 
@@ -92,6 +97,7 @@ checkstyle {
 }
 
 checkstyleMain.dependsOn ':checkstyle:downloadCheckstyleRuleFiles'
+checkstyleTest.dependsOn ':checkstyle:downloadCheckstyleRuleFiles'
 
 jar {
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE

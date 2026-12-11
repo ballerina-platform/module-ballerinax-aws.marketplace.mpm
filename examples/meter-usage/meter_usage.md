@@ -11,7 +11,7 @@ This example demonstrates how to report SaaS usage for an AWS Marketplace produc
 
 - An AWS account registered as a seller, with a published SaaS product on a consumption-based pricing model
 - AWS Access Key ID and Secret Access Key, with the `aws-marketplace:ResolveCustomer` and `aws-marketplace:BatchMeterUsage` permissions
-- Ballerina Swan Lake 2201.12.0 or later
+- Ballerina Swan Lake Update 13 (2201.13.0) or later
 
 ## Configuration
 

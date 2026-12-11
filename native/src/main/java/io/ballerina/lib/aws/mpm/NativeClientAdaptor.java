@@ -18,6 +18,7 @@
 
 package io.ballerina.lib.aws.mpm;
 
+import io.ballerina.lib.aws.ClientConfigUtils;
 import io.ballerina.lib.aws.EndpointConfigUtils;
 import io.ballerina.lib.aws.auth.ProviderFactory;
 import io.ballerina.runtime.api.Environment;
@@ -71,11 +72,12 @@ public final class NativeClientAdaptor {
         return null;
     }
 
-    private static MarketplaceMeteringClient buildClient(ConnectionConfig connectionConfig) {
+    static MarketplaceMeteringClient buildClient(ConnectionConfig connectionConfig) {
         MarketplaceMeteringClientBuilder builder = MarketplaceMeteringClient.builder()
                 .region(connectionConfig.region())
                 .credentialsProvider(connectionConfig.credentialsProvider());
         EndpointConfigUtils.applyEndpointConfig(builder, connectionConfig.endpointConfig());
+        ClientConfigUtils.applyClientConfig(builder, connectionConfig.settings());
         return builder.build();
     }
 

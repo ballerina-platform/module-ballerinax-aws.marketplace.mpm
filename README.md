@@ -14,6 +14,8 @@ AWS Marketplace.
 The `ballerinax/aws.marketplace.mpm` package provides APIs to interact with the AWS Marketplace Metering Service,
 enabling developers to submit usage records, batch meter usage data, and manage metering-related tasks programmatically.
 
+Requires Ballerina Swan Lake Update 13 (2201.13.0) or later.
+
 ## Setup guide
 
 ### Prerequisite: an AWS Marketplace seller account
@@ -126,6 +128,30 @@ mpm:Client mpm = check new ({
     }
 });
 ```
+
+#### Network and TLS settings
+
+`ConnectionConfig` also accepts the shared client settings of the [`ballerinax/aws`](https://central.ballerina.io/ballerinax/aws/latest) package (`aws:ClientConfig`), all optional. They apply to the Marketplace Metering client and, when `auth` is an `auth:AssumeRoleConfig`, `auth:WebIdentityConfig` or `auth:SsoAuthConfig`, to the STS/SSO calls made by the credential provider. With `auth:DEFAULT_CREDENTIALS`, the SDK's default credential chain makes its own calls without these settings:
+
+| Field | Type | Description |
+|---|---|---|
+| `proxy` | `aws:ProxyConfig` | Forward proxy (`host`, `port`, optional `userName` and `password`) |
+| `secureSocket` | `aws:ClientSecureSocket` | TLS settings: `cert` is added to the default trust anchors, `key` is the client identity for mutual TLS, `verifyHostName`, and `enable` (`false` trusts every certificate; for development only) |
+| `timeout` | `decimal` | Connection and read timeout in seconds |
+| `retryConfig` | `aws:RetryConfig` | Retry `count`, `interval`, `maxWaitInterval` and `statusCodes` |
+| `poolConfig` | `aws:PoolConfig` | HTTP connection pool limits |
+
+```ballerina
+mpm:Client mpm = check new ({
+    region: aws:US_EAST_1,
+    auth: auth:DEFAULT_CREDENTIALS,
+    proxy: {host: "proxy.internal", port: 3128},
+    secureSocket: {cert: "/path/to/corporate-ca.pem"},
+    timeout: 60
+});
+```
+
+Invalid values (for example an out-of-range proxy port, an unreadable certificate file or a negative timeout) are returned as an `mpm:Error` at initialization. Setting `secureSocket.enable` to `false` disables certificate checks and logs a warning. See the [`ballerinax/aws` specification](https://github.com/ballerina-platform/module-ballerinax-aws/blob/master/docs/spec/spec.md) for the full details of each setting.
 
 ### Step 3: Invoke the connector operation
 

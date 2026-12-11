@@ -16,6 +16,7 @@
 
 import ballerina/constraint;
 import ballerina/jballerina.java;
+import ballerinax/aws;
 
 # AWS Marketplace metering client.
 public isolated client class Client {
@@ -31,6 +32,7 @@ public isolated client class Client {
     # + configs - The AWS MPM client configurations
     # + return - The `mpm:Client` or an `mpm:Error` if the initialization failed
     public isolated function init(*ConnectionConfig configs) returns Error? {
+        aws:logInsecureClientConfig(configs?.secureSocket, "aws.marketplace.mpm");
         return self.externInit(configs);
     }
 

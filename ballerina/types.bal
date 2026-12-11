@@ -32,6 +32,8 @@ public type ConnectionConfig record {|
     # Optional endpoint options: FIPS/dualstack variants, or a custom
     # endpoint override (e.g. LocalStack, VPC interface endpoints)
     aws:EndpointConfig endpoint?;
+    // Shared client settings: proxy, secureSocket, timeout, retryConfig and poolConfig
+    *aws:ClientConfig;
 |};
 
 # Represents the result retrieved from `ResolveCustomer` operation.
